@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="external-props-test" default="build" basedir="."
+         xmlns:artifact="antlib:org.apache.maven.artifact.ant">
+
+    <!-- Load version properties from external files -->
+    <property file="versions/versions-javax.properties"/>
+    <!-- Jackson/Guava last: uses 'versions.' prefix; loaded after internal
+         version.* files so there is no accidental shadowing. -->
+    <property file="versions/versions-jackson.properties"/>
+
+    <macrodef name="declare-maven-classpath">
+        <sequential>
+            <artifact:dependencies
+                    filesetId="maven.deps.fileset"
+                    pathId="maven.deps.classpath"
+                    settingsFile="build/settings.xml">
+
+                <dependency groupId="com.fasterxml.jackson.core"
+                            artifactId="jackson-databind"
+                            version="${versions.com.fasterxml.jackson.databind}"
+                            scope="compile"/>
+
+                <dependency groupId="com.fasterxml.jackson.core"
+                            artifactId="jackson-core"
+                            version="${versions.com.fasterxml.jackson.core}"
+                            scope="compile"/>
+
+                <dependency groupId="com.fasterxml.jackson.core"
+                            artifactId="jackson-annotations"
+                            version="${versions.com.fasterxml.jackson.annotations}"
+                            scope="compile"/>
+
+                <dependency groupId="com.google.guava"
+                            artifactId="guava"
+                            version="${versions.google-guava-jre}"
+                            scope="compile"/>
+
+                <dependency groupId="javax.servlet"
+                            artifactId="javax.servlet-api"
+                            version="${versions.javax.servlet-api}"
+                            scope="provided"/>
+            </artifact:dependencies>
+        </sequential>
+    </macrodef>
+
+    <target name="build">
+        <echo message="Build with external properties"/>
+    </target>
+</project>
